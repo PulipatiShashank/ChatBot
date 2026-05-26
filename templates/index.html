@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DataChat · Local RAG Bot</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">◆</div>
+        <div>
+          <h1>DataChat</h1>
+          <p>Local · Private · Grounded</p>
+        </div>
+      </div>
+
+      <div class="card upload" id="dropzone">
+        <input type="file" id="file" accept=".txt,.csv,.pdf,.md,.json" hidden />
+        <div class="up-icon">⇪</div>
+        <p class="up-title">Drop your dataset</p>
+        <p class="up-sub">CSV · PDF · TXT · MD · JSON</p>
+        <button class="btn primary" id="browseBtn">Browse files</button>
+      </div>
+
+      <div class="card status" id="status">
+        <div class="dot off"></div>
+        <span id="statusText">No dataset loaded</span>
+      </div>
+
+      <div class="hint">
+        <strong>Anti-hallucination:</strong> answers come only from your uploaded data. If nothing matches, the bot will say so.
+      </div>
+
+      <button class="btn ghost" id="resetBtn">Reset session</button>
+    </aside>
+
+    <main class="chat">
+      <header class="chat-head">
+        <h2>Chat</h2>
+        <span class="pill" id="filePill">no file</span>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="msg bot welcome">
+          <div class="avatar">◆</div>
+          <div class="bubble">
+            <p>Hi! Upload a dataset on the left, then ask me anything about it.</p>
+            <p class="muted">I will not invent answers — everything I say is pulled from your file.</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <input id="input" type="text" placeholder="Ask a question about your data…" autocomplete="off" disabled />
+        <button type="submit" class="btn primary" id="sendBtn" disabled>Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
